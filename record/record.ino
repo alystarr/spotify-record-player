@@ -10,7 +10,7 @@
 //
 // Before the first upload, run this in the main project folder on your computer:
 //   node record/set-up.mjs
-// It saves your Wi-Fi and Spotify sign-in in secrets.h, which stays off GitHub.
+// It saves your Wi-Fi, speaker and Spotify sign-in in secrets.h, which stays off GitHub.
 
 #include <M5Unified.h>
 #include "controls.h"
@@ -20,11 +20,6 @@
 // ---------------------------------------------------------------------------
 // Settings: change these, then upload again
 // ---------------------------------------------------------------------------
-
-// Optional: a speaker to start your last music on when there's nothing paused to
-// carry on with, such as an Echo Dot. Spell it as it is in Spotify. Leave it as ""
-// to do without.
-const char *const SPEAKER_NAME = "";
 
 // How wide the artwork is, as a percentage of the record. From 20 to 90.
 const int ARTWORK_SIZE = 50;

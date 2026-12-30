@@ -1,4 +1,4 @@
-// Saves your Wi-Fi details and a Spotify sign-in for the StopWatch in record/secrets.h.
+// Saves your Wi-Fi details, speaker and a Spotify sign-in for the StopWatch in record/secrets.h.
 // Run it with: node record/set-up.mjs
 
 const PORT = 8888; // if you change this, change the redirect URI in the Spotify dashboard too
@@ -31,25 +31,30 @@ async function ask(question, check) {
   }
 }
 
-function savedClientId() {
+// Finds a detail from last time, still written the way C++ expects it.
+function saved(name) {
   try {
-    return readFileSync(SECRETS_FILE, 'utf8').match(/^#define SPOTIFY_CLIENT_ID "([0-9a-f]{32})"$/im)[1];
+    return readFileSync(SECRETS_FILE, 'utf8').match(new RegExp(`^#define ${name} (".*")$`, 'm'))?.[1];
   } catch {
-    return null;
+    return undefined;
   }
 }
 
 const bytes = (text) => Buffer.byteLength(text);
 
-// Finds the Wi-Fi details from last time, still written the way C++ expects them.
 function savedWifi() {
-  try {
-    const file = readFileSync(SECRETS_FILE, 'utf8');
-    const find = (name) => file.match(new RegExp(`^#define ${name} (".*")$`, 'm'))[1];
-    return { name: find('WIFI_NAME'), password: find('WIFI_PASSWORD') };
-  } catch {
-    return null;
-  }
+  const name = saved('WIFI_NAME'), password = saved('WIFI_PASSWORD');
+  return name && password ? { name, password } : null;
+}
+
+function savedClientId() {
+  return saved('SPOTIFY_CLIENT_ID')?.match(/^"([0-9a-f]{32})"$/i)?.[1];
+}
+
+async function keep(what) {
+  const answer = await ask(`Keep the same ${what} as last time? (y/n) `, (text) =>
+    /^[yn]$/i.test(text.trim()) ? '' : 'Type y or n.');
+  return answer.trim().toLowerCase() === 'y';
 }
 
 async function askForWifi() {
@@ -61,13 +66,17 @@ async function askForWifi() {
   return { name: quoted(name), password: quoted(password) };
 }
 
-let wifi = savedWifi();
-if (wifi) {
-  const answer = await ask('Keep the same Wi-Fi as last time? (y/n) ', (text) =>
-    /^[yn]$/i.test(text.trim()) ? '' : 'Type y or n.');
-  if (answer.trim().toLowerCase() === 'n') wifi = null;
+async function askForSpeaker() {
+  console.log(`
+Optional: a speaker, such as an Echo Dot, to start your last music on when nothing is paused.
+Spell it as it is in Spotify's list of devices.`);
+  return quoted((await ask('Speaker name, or press Enter to skip: ', () => '')).trim());
 }
-wifi ??= await askForWifi();
+
+let wifi = savedWifi();
+if (!wifi || !(await keep('Wi-Fi'))) wifi = await askForWifi();
+let speaker = saved('SPEAKER_NAME');
+if (!speaker || speaker === '""' || !(await keep('speaker'))) speaker = await askForSpeaker();
 const clientId = savedClientId() ?? (await ask('Spotify Client ID: ', (text) =>
   /^[0-9a-f]{32}$/i.test(text) ? '' : 'A Client ID is 32 letters and numbers.'));
 input.close();
@@ -124,6 +133,7 @@ function saveSecrets(signIn) {
 #pragma once
 #define WIFI_NAME ${wifi.name}
 #define WIFI_PASSWORD ${wifi.password}
+#define SPEAKER_NAME ${speaker}
 #define SPOTIFY_CLIENT_ID ${quoted(clientId)}
 #define SPOTIFY_SIGN_IN ${quoted(signIn)}
 `, { mode: 0o600 });
