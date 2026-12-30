@@ -2,7 +2,7 @@
 
 A little record player for your desk. While your Spotify plays, a round screen shows a spinning vinyl record with the real album artwork as its label. You can control the music from it too.
 
-It runs on the [M5Stack StopWatch](https://docs.m5stack.com/), a small gadget with a round touchscreen and two side buttons.
+It runs on the [M5Stack StopWatch](https://thepihut.com/products/m5stack-stopwatch-dev-kit-esp32-s3), a small gadget with a round touchscreen and two side buttons.
 
 - **Play something** on any device, and the record appears and spins.
 - **Change the song**, and the artwork flips over to the new one.
@@ -24,7 +24,7 @@ Play carries on from whichever device you paused on. Spotify forgets that after 
 
 ## What you need
 
-- an M5Stack StopWatch
+- an [M5Stack StopWatch](https://thepihut.com/products/m5stack-stopwatch-dev-kit-esp32-s3), which The Pi Hut sells
 - a USB-C cable that carries data, because some only charge
 - Spotify Premium
 - 2.4GHz Wi-Fi, which most home Wi-Fi includes, without a sign-in page
