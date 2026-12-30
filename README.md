@@ -115,7 +115,7 @@ For more detail, open **Tools > Serial Monitor** in the Arduino IDE and set the 
 
 The settings are at the top of `record/record.ino`: artwork size, vinyl marks, titles, speed, wind-down, brightness, how soon it goes dark and a few more. Change one and upload again.
 
-To start music on a speaker when nothing is paused, put its name from Spotify's device list in `SPEAKER_NAME`, such as `"Kitchen"`. It's been tested with an Echo Dot. A sleeping one can take up to a minute to answer, so the screen says "Waking your speaker". Tap to call it off.
+To start music on a speaker when nothing is paused, put its name from Spotify's device list in `SPEAKER_NAME`, such as `"My speaker"`. It's been tested with an Echo Dot. A sleeping one can take up to a minute to answer, so the screen says "Waking your speaker". Tap to call it off.
 
 ## Licence and credits
 
