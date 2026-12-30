@@ -20,7 +20,7 @@ It runs on the [M5Stack StopWatch](https://thepihut.com/products/m5stack-stopwat
 | Hold the screen | Show the title and artist | The same |
 | Slide round the edge | Volume | Volume when paused |
 
-Play carries on from whichever device you paused on. Spotify forgets that after a while, and then you need to start the music on your phone or computer. If you have an Echo Dot or similar, the record player can start your last music on it instead: see [Changing things](#changing-things).
+Play carries on from whichever device you paused on. Spotify forgets that after a while, and then you need to start the music on your phone or computer. If you have an Echo Dot or similar, the record player can start your last music on it instead. Set-up asks for its name.
 
 ## What you need
 
@@ -77,6 +77,8 @@ node record/set-up.mjs
 
 It asks for your Wi-Fi details and Client ID, then for you to sign in to Spotify in your browser.
 
+It also asks for a speaker, which is optional. If nothing is paused when you press play, the record player starts your last music on that speaker. Type its name as it appears in Spotify's list of devices, or press Enter to skip. It's been tested with an Echo Dot. A sleeping one can take up to a minute to answer, so the screen says "Waking your speaker". Tap to call it off.
+
 Everything is saved in `record/secrets.h` on your computer. **Keep that file to yourself.** Git ignores it, but if you copy or zip the folder for someone else, delete it from the copy first. The next step also puts your details on the StopWatch, so anyone who took it could, with some effort, read your Wi-Fi password from it.
 
 ### 5. Load it
@@ -104,7 +106,7 @@ It should say "Connecting to Wi-Fi", then either show the record or say "Ready!"
 | "Time to sign in again" | Sign-ins last six months. Do step 4 again, then upload. |
 | "Play something on Spotify first" | There's nothing paused to carry on with. Start some music on your phone or computer. |
 | "Can't carry on playing there" | The device you paused on didn't accept it. Press play on that device instead. |
-| "Can't find your speaker" | Check that `SPEAKER_NAME` matches its name in Spotify. If it does, play something on it once from Spotify. |
+| "Can't find your speaker" | Play something on it once from Spotify. If that doesn't help, do step 4 again, checking its name, then upload. |
 | "Your speaker didn't answer" | Play something on it from Spotify, then use the controls as usual. |
 | A plain orange label | It's an advert or Spotify's DJ talking, or the artwork couldn't be fetched. |
 | Dark while music is playing | Click the power button once to restart it, and read what it says. |
@@ -115,7 +117,7 @@ For more detail, open **Tools > Serial Monitor** in the Arduino IDE and set the 
 
 The settings are at the top of `record/record.ino`: artwork size, vinyl marks, titles, speed, wind-down, brightness, how soon it goes dark and a few more. Change one and upload again.
 
-To start music on a speaker when nothing is paused, put its name from Spotify's device list in `SPEAKER_NAME`, such as `"My speaker"`. It's been tested with an Echo Dot. A sleeping one can take up to a minute to answer, so the screen says "Waking your speaker". Tap to call it off.
+To change your Wi-Fi or speaker, do [step 4](#4-add-your-wi-fi-and-spotify-sign-in) again, then upload.
 
 ## Licence and credits
 

@@ -20,6 +20,10 @@
 #error "Your Wi-Fi and Spotify sign-in are missing. Run this first: node record/set-up.mjs"
 #endif
 
+#ifndef SPEAKER_NAME
+#define SPEAKER_NAME ""                    // no speaker chosen in set-up
+#endif
+
 // ---------- What record.ino reads ----------
 
 const char *const WORDS_CONNECTING = "Connecting\nto Wi-Fi";
@@ -215,6 +219,7 @@ void loadSaved() {
     refreshToken = SPOTIFY_SIGN_IN;
     saved.putString("newest", refreshToken);
     saved.putString("original", SPOTIFY_SIGN_IN);
+    saved.remove("speaker");               // set-up may have named a different one
   }
 
   // What was playing last, so the play button has something to start.
